@@ -173,6 +173,7 @@ work and demonstrate mastery of the concepts behind the completed work.
   interview to demonstrate stronger understanding. 
   
 ### Interview Topics and Deadlines
+
 | Topic                 | Deadline |
 | --------------------- | -------- |
 | Unix Shell commands   | Fri 2/12 |
