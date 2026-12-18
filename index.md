@@ -30,12 +30,14 @@ Upon completing this course, our goal is for you to be able to:
 
 # <a name="ai">AI Policy</a>
 
-Learning to write computer programs doesn't only develop programming skill - it also 
-develops broader skills in formal reasoning. Using AI coding assistants disrupts the
-development of these essential formal reasoning skills. As one of the goals of this course
-is for you to further develop your programming and formal reasoning skills, the use of
-AI coding assistants is prohibited for all programming assignments submitted for credit 
-in this course.
+Writing computer programs isn't just about instructing a computer - programming
+languages are a unique medium for humans to express and understand thoughts and 
+ideas in a formal, logical manner. Using AI coding assistants disrupts the 
+development of the ability to express oneself formally and reason formally 
+within the context of this medium. As one of the goals of this course is for 
+you to further develop your programming and formal reasoning skills, the use of 
+AI coding assistants is prohibited for all programming assignments submitted 
+for credit in this course.
 
 
 # <a name="calendar">Calendar</a>
