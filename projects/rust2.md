@@ -95,6 +95,10 @@ Using sockets secured by TLS requires the following steps:
 * Load a [standard set of trusted TLS certificates](https://docs.rs/rustls/latest/rustls/struct.RootCertStore.html)
   into the [rustls::ClientConfig](https://docs.rs/rustls/latest/rustls/client/struct.ClientConfig.html).
   * This enables us to ensure that the server is who they claim to be.
+* Designate a cryptography provider.
+  * We will use AWS-LC, available by default in `rustls`.
+  * The `rustls` crate is flexible enough to allow using other cryptography 
+    providers not provided by `rustls`. 
 * Convert the host name to a [`ServerName`](https://docs.rs/rustls-pki-types/latest/rustls_pki_types/enum.ServerName.html) object.  
   * This is important for the authentication process if a DNS name is used.
 * Create a [TCP connection](https://doc.rust-lang.org/std/net/struct.TcpStream.html).
