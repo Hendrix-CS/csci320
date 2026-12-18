@@ -86,9 +86,9 @@ end-to-end encryption to prevent messages from being inspected in transit.
 
 Place the following lines in the `dependencies` section of your `Cargo.toml` to use the [RusTLS](https://crates.io/crates/rustls) crate:
 ```
-rustls = "0.23.22"
-webpki-roots = "0.26.8"
-anyhow = "1"
+anyhow = "1.0.105"
+rustls = "0.23.49"
+webpki-roots = "1.0.12"
 ```
 
 Using sockets secured by TLS requires the following steps:
@@ -106,13 +106,17 @@ use std::{io::{BufReader, Read, Write}, net::TcpStream, sync::Arc};
 
 fn send_message(host: &str, port: usize, message: &str) -> anyhow::Result<()> {
     // Obtain standard set of trusted TLS certificates
-    let root_store = rustls::RootCertStore {
-        roots: webpki_roots::TLS_SERVER_ROOTS.into(),
-    };
+    let root_store = rustls::RootCertStore rustls::RootCertStore::from_iter(
+        webpki_roots::TLS_SERVER_ROOTS.iter().cloned()
+    );
+    
+    // Use the default cryptography provider
+    let provider = Arc::new(crypto::aws_lc_rs::default_provider());
     
     // Use the trusted set above; do not offer a certificate on the
     // client side, as the client is not claiming to be trusted.
-    let config = rustls::ClientConfig::builder()
+    let config = rustls::ClientConfig::builder_with_provider(provider)
+        .with_safe_default_protocol_versions()?
         .with_root_certificates(root_store)
         .with_no_client_auth();
     
